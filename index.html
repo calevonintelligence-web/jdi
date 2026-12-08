@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Defence Intelligence (JDI) | Strategic Defence & Procurement</title>
+    <meta name="description" content="Joshua Defence Intelligence (JDI): defence industry intelligence, representation and procurement support in Azerbaijan and Turkey.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Joshua Defence Intelligence (JDI)">
+    <meta property="og:description" content="Strategic defence and procurement support in Azerbaijan and Turkey.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f0f0f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EJDI%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-secondary: #171717;
+            --bg-card: rgba(25, 25, 25, 0.88);
+            --accent: #ffffff;
+            --text-main: #e5e5e5;
+            --text-muted: #a6a6a6;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+        .logo-emblem {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border: 1.5px solid var(--accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.08);
+            letter-spacing: 1px;
+        }
+
+        .logo-text {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #ffffff;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .logo-text span { color: var(--accent); }
+
+        nav ul { display: flex; list-style: none; gap: 1.8rem; }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 1.3rem;
+            padding: 4px 11px;
+            cursor: pointer;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            background-color: #0f0f0f;
+            display: flex;
+            align-items: center;
+            padding: 110px 6% 80px;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .hero-bg-layer {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 1s ease-in-out, transform 8s ease-out;
+            opacity: 0;
+            transform: scale(1.03);
+            z-index: 0;
+        }
+
+        .hero-bg-layer.active { opacity: 1; transform: scale(1); }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15, 15, 15, 0.94) 0%, rgba(15, 15, 15, 0.72) 50%, rgba(15, 15, 15, 0.25) 100%);
+            z-index: 1;
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 640px; }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: clamp(2rem, 3.6vw, 2.9rem);
+            font-weight: 700;
+            line-height: 1.15;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .hero p { font-size: 1rem; margin-bottom: 1.75rem; max-width: 560px; font-weight: 300; }
+
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+        .btn {
+            padding: 11px 22px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 3px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary { background: var(--accent); color: #0f0f0f; }
+        .btn-primary:hover { background: #d6d6d6; }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            background: rgba(15, 15, 15, 0.45);
+        }
+
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        .bg-controls { position: absolute; right: 6%; bottom: 28px; z-index: 3; display: flex; gap: 8px; }
+
+        .bg-btn {
+            background: rgba(15, 15, 15, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .bg-btn:hover, .bg-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        section { padding: 68px 6%; scroll-margin-top: 60px; }
+
+        .section-header { margin-bottom: 2.3rem; max-width: 600px; }
+
+        .section-tag {
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.25;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #ffffff;
+        }
+
+        .services-grid, .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.55rem;
+            border-radius: 6px;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+        .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
+
+        .card-number {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .card h3 {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 1.12rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .card p, .region-box p { color: var(--text-muted); font-size: 0.9rem; }
+
+        .regions {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .region-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent);
+            padding: 1.55rem;
+            border-radius: 4px;
+        }
+
+        .region-box h3 {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: 2.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2.2rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+            color: #ffffff;
+        }
+
+        .contact-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+        .contact-item { margin-top: 1.05rem; }
+
+        .contact-item span.label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent);
+            margin-bottom: 2px;
+        }
+
+        .contact-item a, .contact-item p {
+            color: #ffffff;
+            font-size: 0.95rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .whatsapp-badge {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 7px;
+            font-size: 0.75rem;
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            border-radius: 3px;
+            vertical-align: middle;
+        }
+
+        .contact-form { display: flex; flex-direction: column; gap: 0.85rem; }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 11px 12px;
+            background: rgba(15, 15, 15, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-status {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #eeeeee;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 6%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Simple layout */
+        .badge { background: none; border: 0; padding: 0; border-radius: 0; }
+        .card { border-width: 1px 0 0; border-radius: 0; background: none; padding: 1.4rem 0; }
+        .card:hover { transform: none; border-color: var(--border-color); }
+        .card-number { background: none; padding: 0; color: var(--text-muted); }
+        .region-box { border-width: 1px 0 0; border-radius: 0; background: none; padding: 1.4rem 0; }
+        .about-text { max-width: 720px; }
+        .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+
+        .section-tag, .badge, .contact-item span.label { color: var(--text-muted); }
+        .logo-emblem { background: none; }
+        .whatsapp-badge { display: none; }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 15, 15, 0.98);
+                border-bottom: 1px solid var(--border-color);
+                padding: 1rem 6%;
+            }
+            nav.open { display: block; }
+            nav ul { flex-direction: column; gap: 1rem; }
+            .logo-text { font-size: 0.95rem; }
+            .hero-overlay { background: rgba(15, 15, 15, 0.74); }
+            .contact-container { padding: 1.5rem; }
+            .bg-controls { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-box">
+            <div class="logo-emblem">JDI</div>
+            <div class="logo-text">Joshua <span>Defence Intelligence</span></div>
+        </a>
+        <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#regions">Regional Focus</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <!-- 01: Real Armed F-16C Fighter Jet -->
+        <div class="hero-bg-layer active" style="background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/A_US_Air_Force_(USAF)_93rd_Fighter_Squadron,_F-16C_Fighting_Falcon_aircraft,_armed_with_GBU-12_500-pound_laser_guided_bombs,_AIM-9N-P_Sidewinder_Missiles_and_AIM-120_Advanced_Medium_-_DPLA_-_dd5f7575af7705f604f7dc82cdbf5186.jpeg?width=1920');"></div>
+
+        <!-- 02: Real Armed MQ-9 Reaper UAV -->
+        <div class="hero-bg-layer" style="background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Reaper_UAV_Takes_to_the_Skies_of_Southern_Afghanistan_MOD_45151418.jpg?width=1920');"></div>
+
+        <!-- 03: Real Leopard 2A4 Armored Tank -->
+        <div class="hero-bg-layer" style="background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Kampfpanzer_Leopard_2A4,_KPz_4.JPG?width=1920');"></div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="badge">Azerbaijan & Turkey Defence Representation</div>
+            <h1>Joshua Defence Intelligence</h1>
+            <p>
+                Strategic defence industry intelligence, military systems brokerage, spare parts supply, and official sales representation for aerospace, UAV platforms, and land defence technologies across Azerbaijan and Turkey.
+            </p>
+            <div class="hero-buttons">
+                <a href="#capabilities" class="btn btn-primary">Explore Capabilities</a>
+                <a href="#contact" class="btn btn-outline">Contact Baku Office</a>
+            </div>
+        </div>
+
+        <div class="bg-controls">
+            <button type="button" class="bg-btn active" onclick="chooseSlide(0)">01 Fighter Jet</button>
+            <button type="button" class="bg-btn" onclick="chooseSlide(1)">02 UAV System</button>
+            <button type="button" class="bg-btn" onclick="chooseSlide(2)">03 Land Armor</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <span class="section-tag">About</span>
+            <h2 class="section-title">About JDI</h2>
+        </div>
+        <div class="about-text">
+            <p>Joshua Defence Intelligence (JDI) has an office in Baku and focuses on Azerbaijan and Turkey.</p>
+            <p>We work on market research, representation, spare parts sourcing and procurement support across aerospace, unmanned and land systems.</p>
+            <p>Defence supply is subject to export licensing, End-User Certificate and customs requirements, and our work takes these into account.</p>
+        </div>
+    </section>
+
+    <section id="capabilities">
+        <div class="section-header">
+            <span class="section-tag">Core Operations</span>
+            <h2 class="section-title">Defence Industry & Procurement Solutions</h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-number">01</div>
+                    <h3>Defence Industry Intelligence</h3>
+                </div>
+                <p>In-depth market analysis, defence procurement tracking, geopolitical risk assessment, and strategic competitor intelligence across the Caucasus and Middle East.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-number">02</div>
+                    <h3>Sales & Official Representation</h3>
+                </div>
+                <p>Acting as an authorized regional representative for international defence manufacturers, facilitating government-to-business (G2B) and B2B defence contracts.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-number">03</div>
+                    <h3>Aerospace & UAV Systems</h3>
+                </div>
+                <p>Advisory and procurement support for unmanned aerial vehicles (UAVs), fighter aircraft modernization, avionics, and air defence radar systems.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-number">04</div>
+                    <h3>Armored & Land Platforms</h3>
+                </div>
+                <p>Sourcing and technical representation for tactical armored vehicles, artillery systems, electronic warfare solutions, and field tactical equipment.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-number">05</div>
+                    <h3>Spare Parts & MRO Supply</h3>
+                </div>
+                <p>Reliable sourcing and delivery of OEM spare parts, components, and Maintenance, Repair, and Overhaul (MRO) support for military aviation and land fleets.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-number">06</div>
+                    <h3>Defence Logistics & Compliance</h3>
+                </div>
+                <p>End-to-end controlled defence logistics, export licensing coordination, customs clearance, and End-User Certificate (EUC) regulatory compliance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="regions" class="regions">
+        <div class="section-header">
+            <span class="section-tag">Strategic Coverage</span>
+            <h2 class="section-title">Regional Operational Hub</h2>
+        </div>
+
+        <div class="region-grid">
+            <div class="region-box">
+                <h3>Republic of Azerbaijan</h3>
+                <p>Operating from our Baku Office, JDI provides direct market entry, regulatory compliance support, and institutional liaison for defence and security suppliers in Azerbaijan.</p>
+            </div>
+            <div class="region-box">
+                <h3>Republic of Turkey</h3>
+                <p>Strong industrial coordination with Turkish defence manufacturers and ecosystem partners, enabling joint ventures, technology transfer, and bilateral procurement programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <span class="section-tag">Direct Inquiries</span>
+                <h3>Connect With JDI</h3>
+                <p class="contact-desc">
+                    For partnership inquiries, manufacturer representation, spare parts requests, or intelligence briefings, contact our Baku office directly.
+                </p>
+
+                <div class="contact-item">
+                    <span class="label">Location</span>
+                    <p>Baku Office</p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="label">Phone & WhatsApp</span>
+                    <p>
+                        <a href="https://wa.me/994104650927" target="_blank" rel="noopener noreferrer">+994 10 465 09 27</a>
+                        <span class="whatsapp-badge">WhatsApp</span>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="label">Official Email</span>
+                    <p><a href="mailto:info@jdiintelligence.com">info@jdiintelligence.com</a></p>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="handleInquiry(event)">
+                <input type="text" id="senderName" name="name" placeholder="Full Name / Rank" required>
+                <input type="text" id="senderOrg" name="organization" placeholder="Company / Organization" required>
+                <input type="email" id="senderEmail" name="email" placeholder="Official Email Address" required>
+                <textarea id="senderMsg" name="message" rows="4" placeholder="Inquiry Details (Defence Systems, Spare Parts, Representation)..." required></textarea>
+                <button type="submit" class="btn btn-primary" style="border: none;">Send Inquiry</button>
+                <div id="formStatus" class="form-status"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Joshua Defence Intelligence (JDI). All Rights Reserved. | Baku Office</p>
+    </footer>
+
+    <script>
+        const layers = document.querySelectorAll('.hero-bg-layer');
+        const buttons = document.querySelectorAll('.bg-btn');
+        let currentSlide = 0;
+        let timer;
+
+        function setSlide(index) {
+            layers[currentSlide].classList.remove('active');
+            buttons[currentSlide].classList.remove('active');
+            currentSlide = index;
+            layers[currentSlide].classList.add('active');
+            buttons[currentSlide].classList.add('active');
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timer = setInterval(() => setSlide((currentSlide + 1) % layers.length), 6000);
+        }
+
+        function chooseSlide(index) {
+            setSlide(index);
+            startTimer();
+        }
+
+        startTimer();
+
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+
+        function setMenu(open) {
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open);
+        }
+
+        toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+        function handleInquiry(event) {
+            event.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const org = document.getElementById('senderOrg').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const msg = document.getElementById('senderMsg').value.trim();
+            const statusBox = document.getElementById('formStatus');
+
+            const subject = encodeURIComponent(`JDI Inquiry - ${org} (${name})`);
+            const body = encodeURIComponent(`Name: ${name}\nOrganization: ${org}\nEmail: ${email}\n\nMessage:\n${msg}`);
+            window.location.href = `mailto:info@jdiintelligence.com?subject=${subject}&body=${body}`;
+
+            statusBox.style.display = 'block';
+            statusBox.innerHTML = `Your inquiry draft is ready for <strong>info@jdiintelligence.com</strong>. If your mail client does not open automatically, contact <a href="https://wa.me/994104650927" target="_blank" rel="noopener noreferrer" style="color:#ffffff;">+994 10 465 09 27 (WhatsApp)</a>.`;
+        }
+    </script>
+
+</body>
+</html>
